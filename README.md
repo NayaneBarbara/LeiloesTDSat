@@ -12,7 +12,7 @@ Aplicação desktop em Java e MySQL para controle de cadastro e listagem de prod
 1. Clone o repositório: git clone https://github.com/NayaneBarbara/LeiloesTDSat.git
 2. Importe o bancos de dados: execute o script ucc11.sql
 3. Configure a conexão com o banco na classe conectaDAO.java.
-4. Executar  a tela inicial cadastroVIEW.java no Netbens
+4. Executar  a tela inicial cadastroVIEW.java no NetBeans
 
 ## Tecnologias utilizadas
 * Java (JDK 17+) 
