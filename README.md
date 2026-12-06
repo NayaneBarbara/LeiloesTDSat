@@ -20,6 +20,3 @@ Aplicação desktop em Java e MySQL para controle de cadastro e listagem de prod
 * Apache NetBeans
 * Git e GitHub
 
-## Autores do projeto
-* Projeto base fornecido pelo material do curso técnico.
-* Implementação, testes e versionamento realizados por Nayane Barbara.
