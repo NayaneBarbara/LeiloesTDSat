@@ -26,7 +26,8 @@ public class ProdutosDAO {
     ArrayList<ProdutosDTO> listagem = new ArrayList<>();
     
     public boolean cadastrarProduto(ProdutosDTO produto) {
-      String sql = "INSERT INTO produtos (nome, valor, status) VALUES (?, ?, ?)";
+      
+        String sql = "INSERT INTO produtos (nome, valor, status) VALUES (?, ?, ?)";
         conn = new conectaDAO().connectDB();
         
         try {
@@ -51,9 +52,39 @@ public class ProdutosDAO {
     }
     
     public ArrayList<ProdutosDTO> listarProdutos() {
-        return listagem;
+        String sql = "SELECT id, nome, valor, status FROM produtos";
+        conn = new conectaDAO().connectDB();
+        ArrayList<ProdutosDTO> lista = new ArrayList<>();
+        
+        try {
+            prep = conn.prepareStatement(sql);
+            resultset = prep.executeQuery();
+            
+            while (resultset.next()) {
+                ProdutosDTO produto = new ProdutosDTO();
+                produto.setId(resultset.getInt("id"));
+                produto.setNome(resultset.getString("nome"));
+                produto.setValor(resultset.getInt("valor"));
+                produto.setStatus(resultset.getString("status"));
+                
+                lista.add(produto);
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Erro ao listar produtos: " + e.getMessage());
+        } finally {
+            try {
+                if (resultset != null) resultset.close();
+                if (prep != null) prep.close();
+                if (conn != null) conn.close();
+            } catch (SQLException e) {
+                System.out.println("Erro ao fechar conexão: " + e.getMessage());
+            }
+        }
+        
+        return lista;
     }
-}  
+}
+
         
        
     
