@@ -140,6 +140,7 @@ public class cadastroVIEW extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastroNomeActionPerformed
 
     private void btnCadastrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCadastrarActionPerformed
+       //Botão de cadastrar esta funcionando
         try {
             String nome = cadastroNome.getText();
             String valorTexto = cadastroValor.getText();
